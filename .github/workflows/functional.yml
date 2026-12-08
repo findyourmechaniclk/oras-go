@@ -53,6 +53,11 @@ jobs:
         with:
           go-version: '1.26'
           check-latest: true
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum', 'test/functional/go.mod', 'test/functional/go.sum') }}
       - name: Create kind cluster
         # Writes a kubeconfig to the default path (~/.kube/config), which the
         # suite's buildKubeConfig() reads. TestMain deploys zot into the
@@ -78,6 +83,11 @@ jobs:
         with:
           go-version: '1.26'
           check-latest: true
+      - name: Cache Go modules
+        uses: actions/cache@v4
+        with:
+          path: ~/go/pkg/mod
+          key: ${{ runner.os }}-go-${{ hashFiles('go.mod', 'go.sum', 'test/functional/go.mod', 'test/functional/go.sum') }}
       - name: Create kind cluster
         uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
       - name: Deploy registries and run functional tests
